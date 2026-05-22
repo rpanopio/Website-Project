@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlipEspañol 🌟</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <h1>🌮 FlipEspañol</h1>
+    <p class="subtitle">Flip the card to reveal the English meaning!</p>
+  </header>
+
+  <!-- ===== PROGRESS BAR ===== -->
+  <section class="progress-section">
+    <div class="progress-labels">
+      <span id="known-count">0 known</span>
+      <span id="card-counter">Card 1 of 40</span>
+    </div>
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progress-bar"></div>
+    </div>
+  </section>
+
+  <!-- ===== FLASHCARD ===== -->
+  <main class="card-area" id="card-area">
+
+    <!-- The card has two faces: front (Spanish) and back (English) -->
+    <div class="card-scene">
+      <div class="card" id="flashcard">
+
+        <!-- Front face: Spanish word -->
+        <div class="card-face card-front">
+          <span class="lang-label">Spanish</span>
+          <p class="word" id="spanish-word">hola</p>
+          <p class="hint">Tap to flip</p>
+        </div>
+
+        <!-- Back face: English translation -->
+        <div class="card-face card-back">
+          <span class="lang-label">English</span>
+          <p class="word" id="english-word">hello</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Buttons shown after flipping -->
+    <div class="answer-buttons" id="answer-buttons">
+      <button class="btn btn-learning" id="btn-learning">🔄 Still Learning</button>
+      <button class="btn btn-known" id="btn-known">✅ Got it!</button>
+    </div>
+
+  </main>
+
+  <!-- ===== COMPLETION SCREEN (hidden until all cards done) ===== -->
+  <section class="completion" id="completion-screen">
+    <div class="completion-card">
+      <div class="completion-emoji" id="completion-emoji">🎉</div>
+      <h2>Nice work!</h2>
+      <p id="completion-message">You finished the deck!</p>
+      <div class="score-display">
+        <div class="score-box known-box">
+          <span id="final-known">0</span>
+          <label>Known</label>
+        </div>
+        <div class="score-box learning-box">
+          <span id="final-learning">0</span>
+          <label>Still Learning</label>
+        </div>
+      </div>
+      <button class="btn btn-restart" id="btn-restart">🔁 Restart Deck</button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
